@@ -23,7 +23,7 @@ const hint = '切换生成模型，组件、主题与多方案共用；清空后
     </span>
     <template v-else>
       <FormKit
-        type="aiModelSelector"
+        :type="'aiModelSelector' as never"
         name="generation-model"
         model-type="language"
         :delay="0"

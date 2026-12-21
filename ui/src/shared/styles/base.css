@@ -1,23 +1,30 @@
 .lingui-studio,
 .lu-studio-modal {
-  --lu-bg: #ffffff;
-  --lu-sidebar: #f9f9f9;
-  --lu-subtle: #f4f4f4;
-  --lu-hover: #eeeeee;
-  --lu-text: #0d0d0d;
-  --lu-muted: #646464;
-  --lu-border: #e5e5e5;
+  --lu-bg: var(--ui-color-surface, #ffffff);
+  --lu-sidebar: var(--ui-color-surface-subtle, #f9f9f9);
+  --lu-subtle: var(--ui-color-surface-muted, #f4f4f4);
+  --lu-hover: var(--ui-color-surface-fill, #eeeeee);
+  --lu-text: var(--ui-color-foreground, #0d0d0d);
+  --lu-muted: var(--ui-color-foreground-muted, #646464);
+  --lu-border: var(--ui-color-border, #e5e5e5);
   --lu-control-height: 38px;
   --lu-control-radius: 10px;
-  --lu-danger: #b42318;
-  --lu-accent: #267566;
+  --lu-danger: var(--ui-color-danger, #b42318);
+  --lu-accent: var(--ui-color-primary, #267566);
 }
 .lingui-studio {
   container: studio / inline-size;
   color: var(--lu-text);
   background: var(--lu-bg);
-  font-family:
-    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-family: var(
+    --ui-font-sans,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    'PingFang SC',
+    'Microsoft YaHei',
+    sans-serif
+  );
   font-size: 14px;
   line-height: 1.5;
   min-height: 100%;
@@ -26,15 +33,15 @@
 }
 :where(.dark, [data-theme='dark'], [data-color-scheme='dark'])
   :is(.lingui-studio, .lu-studio-modal) {
-  --lu-bg: #212121;
-  --lu-sidebar: #171717;
-  --lu-subtle: #2f2f2f;
-  --lu-hover: #383838;
-  --lu-text: #ececec;
-  --lu-muted: #a0a0a0;
-  --lu-border: #3a3a3a;
-  --lu-danger: #ff938a;
-  --lu-accent: #89c7b2;
+  --lu-bg: var(--ui-color-surface, #212121);
+  --lu-sidebar: var(--ui-color-surface-subtle, #171717);
+  --lu-subtle: var(--ui-color-surface-muted, #2f2f2f);
+  --lu-hover: var(--ui-color-surface-fill, #383838);
+  --lu-text: var(--ui-color-foreground, #ececec);
+  --lu-muted: var(--ui-color-foreground-muted, #a0a0a0);
+  --lu-border: var(--ui-color-border, #3a3a3a);
+  --lu-danger: var(--ui-color-danger, #ff938a);
+  --lu-accent: var(--ui-color-primary, #89c7b2);
 }
 .lingui-studio * {
   box-sizing: border-box;
@@ -267,7 +274,7 @@
   margin: 12px 0;
 }
 .lingui-studio .lu-code {
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-family: var(--ui-font-mono, ui-monospace, SFMono-Regular, Consolas, monospace);
   font-size: 11px;
   line-height: 1.65;
   tab-size: 2;

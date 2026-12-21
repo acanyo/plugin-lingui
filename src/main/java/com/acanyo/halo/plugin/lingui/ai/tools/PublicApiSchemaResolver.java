@@ -1,11 +1,6 @@
 package com.acanyo.halo.plugin.lingui.ai.tools;
 
 import com.fasterxml.jackson.annotation.JsonValue;
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.JavaType;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.util.LRUMap;
-import com.fasterxml.jackson.databind.util.LookupCache;
 import io.swagger.v3.core.converter.AnnotatedType;
 import io.swagger.v3.core.converter.ModelConverter;
 import io.swagger.v3.core.converter.ModelConverterContext;
@@ -33,6 +28,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.JavaType;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.util.LookupCache;
+import tools.jackson.databind.util.SimpleLookupCache;
 
 final class PublicApiSchemaResolver {
     private static final String SCHEMA_REF = "#/components/schemas/";
@@ -50,15 +51,21 @@ final class PublicApiSchemaResolver {
 
     // All converters, Jackson type caches and plugin classes live for this call only.
     private static final class Resolution {
-        private final ObjectMapper mapper = ObjectMapperFactory.createJson();
+        private final ObjectMapper mapper = createLocalMapper();
         private final Components components = new Components();
         private final ModelConverterContextImpl context;
         private final Set<String> warnings = new LinkedHashSet<>();
         private final Map<String, Object> reachable = new LinkedHashMap<>();
 
+        private static ObjectMapper createLocalMapper() {
+            var base = ObjectMapperFactory.createJson();
+            return base.rebuild()
+                .typeFactory(base.getTypeFactory().withCache(
+                    (LookupCache<Object, JavaType>) new SimpleLookupCache<Object, JavaType>(16, 200)))
+                .build();
+        }
+
         Resolution() {
-            mapper.setTypeFactory(mapper.getTypeFactory().withCache(
-                (LookupCache<Object, JavaType>) new LRUMap<Object, JavaType>(16, 200)));
             context = new ModelConverterContextImpl(new LocalModelResolver()) {
                 private final Map<String, JavaType> modelTypes = new LinkedHashMap<>();
 
@@ -105,7 +112,7 @@ final class PublicApiSchemaResolver {
                     }
                 }
                 if (inspected.add(type)) {
-                    var bean = mapper.getSerializationConfig().introspect(type);
+                    var bean = mapper._serializationContext().introspectBeanDescription(type);
                     safeAnnotation(bean.getClassInfo().getAnnotation(Schema.class));
                     safeAnnotation(bean.getClassInfo().getAnnotation(ArraySchema.class));
                     for (var property : bean.findProperties()) {
@@ -116,12 +123,7 @@ final class PublicApiSchemaResolver {
                                 || member.hasAnnotation(io.swagger.v3.oas.annotations.Hidden.class)) {
                                 continue;
                             }
-                            var memberAnnotations = member.getAllAnnotations();
-                            if (memberAnnotations != null) {
-                                for (var annotation : memberAnnotations.annotations()) {
-                                    safeAnnotation(annotation);
-                                }
-                            }
+                            member.annotations().forEach(Resolution.this::safeAnnotation);
                         }
                     }
                     if (type.isEnumType()) {
@@ -380,7 +382,7 @@ final class PublicApiSchemaResolver {
                     || "boolean".equals(type) && parsed.isBoolean())) {
                     return mapper.convertValue(parsed, Object.class);
                 }
-            } catch (java.io.IOException ignored) {
+            } catch (JacksonException ignored) {
                 // Preserve the declaration, but do not present it as a complete contract.
             }
             warnings.add("Schema value does not match declared type: " + type);

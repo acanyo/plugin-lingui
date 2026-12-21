@@ -67,10 +67,10 @@
   box-shadow: 0 0 0 1px var(--lu-accent);
 }
 .lu-graph-branches [data-phase='error'] .lu-graph-node {
-  border-color: #dc2626;
+  border-color: var(--ui-color-danger, #dc2626);
 }
 .lu-graph-branches [data-phase='success'] .lu-graph-node {
-  border-color: #16a34a;
+  border-color: var(--ui-color-success, #16a34a);
 }
 .lu-graph-tools {
   display: flex;

@@ -55,23 +55,23 @@ function edit() {
 </template>
 <style scoped>
 .lingui-editor-node {
-  border: 1px solid #e5e5e7;
+  border: 1px solid var(--ui-color-border, #e5e5e7);
   border-radius: 12px;
   margin: 20px 0;
   overflow: hidden;
 }
 .lingui-editor-node[data-lingui-selected='true'] {
-  outline: 2px solid #b5b5ba;
+  outline: 2px solid var(--ui-color-border-strong, #b5b5ba);
 }
 .lingui-node-toolbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 8px 12px;
-  background: #f7f7f8;
-  border-bottom: 1px solid #e5e5e7;
+  background: var(--ui-color-surface-subtle, #f7f7f8);
+  border-bottom: 1px solid var(--ui-color-border, #e5e5e7);
   font-size: 11px;
-  color: #797a82;
+  color: var(--ui-color-foreground-muted, #797a82);
 }
 .lingui-node-toolbar button,
 .lingui-node-toolbar a {

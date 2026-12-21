@@ -150,9 +150,9 @@
   margin-left: 8px;
   border-radius: 50%;
   background: currentColor;
-  animation: lu-thinking 1.4s ease-in-out infinite;
+  animation: plugin-lingui-thinking 1.4s ease-in-out infinite;
 }
-@keyframes lu-thinking {
+@keyframes plugin-lingui-thinking {
   50% {
     opacity: 0.3;
   }

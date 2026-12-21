@@ -112,7 +112,7 @@ onBeforeUnmount(() => ++request)
       <VButton class="lu-button" @click="emit('close')">取消</VButton>
       <VButton
         class="lu-button primary"
-        type="secondary"
+        color="neutral"
         :disabled="!draft || loading || !!error"
         @click="draft && emit('selected', draft)"
         >下一步：填写主题说明</VButton

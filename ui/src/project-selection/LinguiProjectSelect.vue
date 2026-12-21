@@ -204,7 +204,7 @@ function changePage(value: number) {
   max-width: none;
 }
 .lingui-project-select-status {
-  color: #6b7280;
+  color: var(--ui-color-foreground-muted, #6b7280);
   font-size: 0.75rem;
   line-height: 1.5;
   overflow-wrap: anywhere;
@@ -217,12 +217,12 @@ function changePage(value: number) {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
-  color: #b91c1c;
+  color: var(--ui-color-danger, #b91c1c);
 }
 .lingui-project-select-preview {
   max-height: 24rem;
   overflow: auto;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--ui-color-border, #e5e7eb);
   border-radius: 0.375rem;
 }
 </style>

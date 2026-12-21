@@ -176,14 +176,16 @@ describe('Halo modal entry points', () => {
       global: { stubs: { transition: false } },
     })
     await flushPromises()
-    await vi.waitFor(() => expect(view!.get('.v-popper').classes()).toContain('v-popper--shown'))
+    await vi.waitFor(() =>
+      expect(view!.get('.select-container').attributes('data-state')).toBe('open'),
+    )
     await view.get('input').trigger('keydown', { key: 'Escape' })
     await view.get('input').trigger('keyup', { key: 'Escape' })
     await flushPromises()
     expect(expanded.value).toBe(false)
     expect(view.emitted('close')).toBeUndefined()
     await vi.waitFor(() =>
-      expect(view!.get('.v-popper').classes()).not.toContain('v-popper--shown'),
+      expect(view!.get('.select-container').attributes('data-state')).toBe('closed'),
     )
     await view.get('input').trigger('keydown', { key: 'Escape' })
     await view.get('input').trigger('keyup', { key: 'Escape' })

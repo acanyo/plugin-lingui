@@ -132,7 +132,7 @@ async function send() {
     </div>
     <template #footer>
       <VButton class="lu-button" :disabled="busy" @click="emit('close')">取消</VButton>
-      <VButton type="secondary" :disabled="busy || loading || blocked || sent" @click="send">{{
+      <VButton color="neutral" :disabled="busy || loading || blocked || sent" @click="send">{{
         busy ? '正在提交…' : '确认投稿'
       }}</VButton>
     </template>

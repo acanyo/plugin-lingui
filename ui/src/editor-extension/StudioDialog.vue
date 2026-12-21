@@ -103,7 +103,7 @@ async function applyEdited(
 <style scoped>
 .lu-article-reference-note {
   margin: 0 0 12px;
-  color: #797a82;
+  color: var(--ui-color-foreground-muted, #797a82);
   font-size: 12px;
 }
 </style>

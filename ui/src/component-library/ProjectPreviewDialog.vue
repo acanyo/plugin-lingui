@@ -90,7 +90,7 @@ const instance = computed(() => ({
       <div class="lingui-studio lu-dialog-actions">
         <VButton class="lu-button" @click="emit('close')">关闭</VButton>
         <VButton class="lu-button" @click="showEmbed = true">复制嵌入代码</VButton>
-        <VButton type="secondary" class="lu-button primary" @click="emit('edit', version)">{{
+        <VButton color="neutral" class="lu-button primary" @click="emit('edit', version)">{{
           history ? `编辑 v${version}` : '编辑项目'
         }}</VButton>
       </div>

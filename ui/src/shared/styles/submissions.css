@@ -194,8 +194,8 @@
   margin-bottom: 36px;
 }
 .lingui-studio .lu-draft-state[data-status='PENDING'] {
-  color: #806012;
-  background: #fcf6e6;
+  color: var(--ui-color-warning-strong, #806012);
+  background: var(--ui-color-warning-soft, #fcf6e6);
 }
 .lingui-studio .lu-draft-state[data-status='REJECTED'] {
   color: var(--lu-danger);

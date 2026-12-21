@@ -102,11 +102,11 @@ describe('public project selector integration', () => {
     const form = defineComponent({
       setup: () => () =>
         h(
-          FormKit,
+          FormKit as unknown as ReturnType<typeof defineComponent>,
           { type: 'form', actions: false, onSubmit: submit },
           {
             default: () =>
-              h(FormKit, {
+              h(FormKit as unknown as ReturnType<typeof defineComponent>, {
                 type: 'linguiProjectSelect',
                 name: 'componentId',
                 id: 'component-field',

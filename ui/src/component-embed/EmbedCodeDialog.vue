@@ -113,7 +113,7 @@ async function disable() {
     </section>
     <template #footer>
       <VButton class="lu-button" @click="emit('close')">关闭</VButton>
-      <VButton class="lu-button primary" type="secondary" :disabled="blocked" @click="copy">{{
+      <VButton class="lu-button primary" color="neutral" :disabled="blocked" @click="copy">{{
         copied ? '再次复制' : status && !status.enabled ? '开启公开嵌入并复制' : '复制嵌入代码'
       }}</VButton>
     </template>

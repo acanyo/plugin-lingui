@@ -115,7 +115,7 @@ onBeforeUnmount(() => {
       ><VButton class="lu-button" @click="emit('close')">取消</VButton
       ><VButton
         class="lu-button primary"
-        type="secondary"
+        color="neutral"
         :disabled="!selected || loading || !!error"
         @click="choose"
         >下一步：填写作品说明</VButton

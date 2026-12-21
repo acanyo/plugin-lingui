@@ -32,6 +32,10 @@ const emit = defineEmits<{
 const tab = ref<'drafts' | 'activity'>('drafts')
 const search = ref('')
 const filter = ref('all')
+const filterOptions = [
+  { label: '全部草稿', value: 'all' },
+  { label: '待处理', value: 'pending' },
+]
 const review = shallowRef<DraftReview>()
 const selected = ref('')
 const loadingDetail = ref(false)
@@ -183,10 +187,7 @@ const historyDate = (value?: string) =>
             name="external-draft-filter"
             type="select"
             label="显示范围"
-            :options="[
-              { label: '全部草稿', value: 'all' },
-              { label: '待处理', value: 'pending' },
-            ]"
+            :options="filterOptions"
             :delay="0"
           />
           <p v-if="loading && !drafts.length" class="lu-muted" role="status">正在读取草稿…</p>

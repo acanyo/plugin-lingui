@@ -124,7 +124,7 @@ const nodeCount = computed(() => Object.keys(resolveDocument(instance.value.docu
         }}</span>
         <VButton class="lu-button" @click="$emit('back')">关闭预览</VButton>
         <VButton
-          type="secondary"
+          color="neutral"
           class="lu-button primary"
           :disabled="
             actionDisabled ||

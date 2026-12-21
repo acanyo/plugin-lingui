@@ -46,7 +46,7 @@ async function upload(event: Event) {
     </div>
     <template #footer
       ><VButton class="lu-button" @click="emit('close')">取消</VButton
-      ><VButton class="lu-button primary" type="secondary" :disabled="!text.trim()" @click="apply"
+      ><VButton class="lu-button primary" color="neutral" :disabled="!text.trim()" @click="apply"
         >校验并导入</VButton
       ></template
     ></VModal

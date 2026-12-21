@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { flushPromises, mount, type VueWrapper } from '@vue/test-utils'
 import { plugin as formkit, defaultConfig } from '@formkit/vue'
 import { createInstance, pureTheme, type LinguiDocument } from '@lingui/renderer'
+import { Toast } from '@halo-dev/components'
 import { utils } from '@halo-dev/ui-shared'
 import { reviewDraft } from '../mcp/history/review'
 import {
@@ -212,6 +213,7 @@ describe('external AI draft review', () => {
   })
   it('loads a received draft into the workbench without saving or publishing, and retains undo history', async () => {
     const api = client()
+    vi.spyOn(Toast, 'success').mockImplementation(() => ({ close: vi.fn() }) as never)
     vi.mocked(createMcpHistoryClient).mockReturnValue(api)
     utils.permission.setUserPermissions([
       'plugin:plugin-lingui:mcp:use',
